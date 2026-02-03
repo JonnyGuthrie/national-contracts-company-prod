@@ -1,0 +1,7 @@
+{
+  "name": "National Contracts Company",
+  "description": "A high-performance lead distribution platform for trades, construction, and home improvement professionals. Connects high-value projects with vetted contractors through an intelligent, automated dashboard.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
