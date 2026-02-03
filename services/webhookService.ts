@@ -17,13 +17,9 @@ export interface WebhookResponse {
  * @returns Promise with success status
  */
 export async function sendToWebhook(data: FormSubmissionData): Promise<WebhookResponse> {
-    const webhookUrl = (import.meta as any).env.VITE_WEBHOOK_URL;
-
-    // If no webhook URL is configured, log warning but don't fail
-    if (!webhookUrl) {
-        console.warn('No webhook URL configured. Set VITE_WEBHOOK_URL in .env.local');
-        return { success: false, error: 'Webhook URL not configured' };
-    }
+    // Use local API route that proxies to n8n
+    // This keeps the n8n URL secret on the server side
+    const endpoint = '/api/enquiry';
 
     try {
         // Add timestamp to the data
@@ -32,7 +28,7 @@ export async function sendToWebhook(data: FormSubmissionData): Promise<WebhookRe
             timestamp: new Date().toISOString(),
         };
 
-        const response = await fetch(webhookUrl, {
+        const response = await fetch(endpoint, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -40,8 +36,10 @@ export async function sendToWebhook(data: FormSubmissionData): Promise<WebhookRe
             body: JSON.stringify(payload),
         });
 
+        const result = await response.json();
+
         if (!response.ok) {
-            throw new Error(`Webhook request failed with status ${response.status}`);
+            throw new Error(result.error || `Request failed with status ${response.status}`);
         }
 
         return { success: true };

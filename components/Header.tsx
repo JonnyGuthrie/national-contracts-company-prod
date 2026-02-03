@@ -7,6 +7,8 @@ interface HeaderProps {
   onLogout: () => void;
 }
 
+import { ENQUIRY_TYPEFORM_URL } from '../constants';
+
 const Header: React.FC<HeaderProps> = ({ onLoginClick, isLoggedIn, onLogout }) => {
   const [scrolled, setScrolled] = useState(false);
 
@@ -70,7 +72,7 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, isLoggedIn, onLogout }) =
               SIGN IN
             </button>
             <button
-              onClick={onLoginClick}
+              onClick={() => window.open(ENQUIRY_TYPEFORM_URL, '_blank', 'noreferrer')}
               className="px-6 py-2.5 text-xs font-bold text-white uppercase tracking-widest rounded-full bg-[#0000EE] hover:bg-[#0000CC] hover:shadow-[0_0_20px_rgba(0,0,238,0.4)] transition-all duration-300 cursor-pointer"
             >
               GET STARTED

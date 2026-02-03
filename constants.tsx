@@ -1,6 +1,8 @@
 
 import { Contract, Testimonial } from './types';
 
+export const ENQUIRY_TYPEFORM_URL = "https://rodf2nndrke.typeform.com/to/ZrEgA2uH";
+
 export const MOCK_CONTRACTS: Contract[] = [
   {
     id: 'CON-101',

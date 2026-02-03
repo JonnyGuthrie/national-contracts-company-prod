@@ -8,6 +8,7 @@ import Testimonials from './components/Testimonials';
 import ContractDashboard from './components/ContractDashboard';
 import GlobalBackground from './components/GlobalBackground';
 import QuoteForm from './components/QuoteForm';
+import { ENQUIRY_TYPEFORM_URL } from './constants';
 
 const Footer: React.FC = () => (
   <footer className="py-20 px-6 border-t text-center backdrop-blur-sm" style={{ borderColor: 'var(--color-border)', backgroundColor: 'transparent' }}>
@@ -64,6 +65,10 @@ const App: React.FC = () => {
     setShowQuoteForm(!showQuoteForm);
   };
 
+  const handleEnquiryClick = () => {
+    window.open(ENQUIRY_TYPEFORM_URL, '_blank', 'noreferrer');
+  };
+
   if (isLoggedIn) {
     return (
       <div style={{ backgroundColor: 'var(--color-background)', color: 'var(--color-text)' }}>
@@ -89,7 +94,7 @@ const App: React.FC = () => {
       />
 
       <main>
-        <Hero onCtaClick={toggleQuoteForm} />
+        <Hero onCtaClick={handleEnquiryClick} />
 
 
         <div id="features-anchor">
@@ -107,7 +112,7 @@ const App: React.FC = () => {
               Automate your revenue stream now.
             </p>
             <button
-              onClick={toggleQuoteForm}
+              onClick={handleEnquiryClick}
               className="px-12 py-5 text-white font-bold text-sm uppercase tracking-wider hover:opacity-90 hover:shadow-2xl hover:-translate-y-1 transition-all duration-200 shadow-lg cursor-pointer"
               style={{ backgroundColor: 'var(--color-primary)', borderRadius: 'var(--radius-default)' }}
             >
@@ -122,7 +127,7 @@ const App: React.FC = () => {
       {/* Sticky CTA - Shows up after scroll */}
       <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${showStickyCta ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}`}>
         <button
-          onClick={toggleQuoteForm}
+          onClick={handleEnquiryClick}
           className="group flex items-center gap-3 px-8 py-4 font-bold text-sm uppercase tracking-wider shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-200 cursor-pointer text-white"
           style={{ backgroundColor: 'var(--color-primary)', borderRadius: 'var(--radius-full)' }}
         >
