@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useMemo } from 'react';
-import { Canvas, useFrame, extend } from '@react-three/fiber';
+import { Canvas, useFrame, extend, useThree } from '@react-three/fiber';
 import { shaderMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 import { useGSAP } from '@gsap/react';
@@ -161,6 +161,7 @@ extend({ CPPNShaderMaterial });
 function ShaderPlane() {
     const meshRef = useRef<THREE.Mesh>(null!);
     const materialRef = useRef<any>(null!);
+    const { viewport } = useThree();
 
     useFrame((state) => {
         if (!materialRef.current) return;
@@ -169,9 +170,12 @@ function ShaderPlane() {
         materialRef.current.iResolution.set(width, height);
     });
 
+    const scaleX = Math.max(4, viewport.width * 1.5);
+    const scaleY = Math.max(4, viewport.height * 1.5);
+
     return (
-        <mesh ref={meshRef} position={[0, -0.75, -0.5]}>
-            <planeGeometry args={[4, 4]} />
+        <mesh ref={meshRef} position={[0, -0.75, -0.5]} scale={[scaleX, scaleY, 1]}>
+            <planeGeometry args={[1, 1]} />
             <cPPNShaderMaterial ref={materialRef} side={THREE.DoubleSide} />
         </mesh>
     );
