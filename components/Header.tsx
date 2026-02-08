@@ -1,5 +1,5 @@
-
 import React, { useEffect, useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 interface HeaderProps {
   onLoginClick: () => void;
@@ -11,6 +11,8 @@ import { ENQUIRY_TYPEFORM_URL } from '../constants';
 
 const Header: React.FC<HeaderProps> = ({ onLoginClick, isLoggedIn, onLogout }) => {
   const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,36 +22,46 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick, isLoggedIn, onLogout }) =
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleLogoClick = () => {
+    if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('/');
+    }
+  }
+
   return (
     <nav className={`fixed top-4 left-4 right-4 z-50 flex items-center px-6 py-4 md:px-12 glass transition-all duration-300 animate-slide-down ${scrolled ? 'shadow-lg border-white/20 bg-black/60' : 'shadow-md'
       }`}
       style={{ borderRadius: 'var(--radius-lg)' }}
     >
-      <div className="flex flex-1 items-center space-x-3 cursor-pointer group">
+      <div onClick={handleLogoClick} className="flex flex-1 items-center space-x-3 cursor-pointer group">
         <div className="flex flex-col leading-none">
           <span className="text-sm font-black tracking-tighter uppercase" style={{ color: 'var(--color-text)' }}>National</span>
           <span className="text-[10px] font-light tracking-widest uppercase opacity-70" style={{ color: 'var(--color-text)' }}>Contracts Company</span>
         </div>
       </div>
 
-      <div className="hidden md:flex flex-1 items-center justify-center space-x-8 text-xs font-bold uppercase tracking-widest text-white/90">
-        <a href="#features" className="relative hover:text-[#0000EE] transition-colors duration-200 cursor-pointer group">
-          Features
-          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0000EE] transition-all duration-200 group-hover:w-full"></span>
-        </a>
-        <a href="#testimonials" className="relative hover:text-[#0000EE] transition-colors duration-200 cursor-pointer group">
-          Testimonials
-          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0000EE] transition-all duration-200 group-hover:w-full"></span>
-        </a>
-        <a href="#faq" className="relative hover:text-[#0000EE] transition-colors duration-200 cursor-pointer group">
-          Solutions
-          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0000EE] transition-all duration-200 group-hover:w-full"></span>
-        </a>
-        <a href="#" className="relative hover:text-[#0000EE] transition-colors duration-200 cursor-pointer group">
-          Docs
-          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0000EE] transition-all duration-200 group-hover:w-full"></span>
-        </a>
-      </div>
+      {location.pathname === '/' && (
+        <div className="hidden md:flex flex-1 items-center justify-center space-x-8 text-xs font-bold uppercase tracking-widest text-white/90">
+          <a href="#features" className="relative hover:text-[#0000EE] transition-colors duration-200 cursor-pointer group">
+            Features
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0000EE] transition-all duration-200 group-hover:w-full"></span>
+          </a>
+          <a href="#testimonials" className="relative hover:text-[#0000EE] transition-colors duration-200 cursor-pointer group">
+            Testimonials
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0000EE] transition-all duration-200 group-hover:w-full"></span>
+          </a>
+          <a href="#faq" className="relative hover:text-[#0000EE] transition-colors duration-200 cursor-pointer group">
+            Solutions
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0000EE] transition-all duration-200 group-hover:w-full"></span>
+          </a>
+          <a href="#" className="relative hover:text-[#0000EE] transition-colors duration-200 cursor-pointer group">
+            Docs
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0000EE] transition-all duration-200 group-hover:w-full"></span>
+          </a>
+        </div>
+      )}
 
       <div className="flex flex-1 items-center justify-end space-x-4">
         {isLoggedIn ? (

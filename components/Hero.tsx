@@ -1,22 +1,26 @@
 'use client';
 
 import React, { useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 
 const Hero: React.FC<{ onCtaClick: () => void }> = ({ onCtaClick }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLHeadingElement>(null);
-  const paraRef = useRef<HTMLParagraphElement>(null);
+  const paraRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
   const microItemRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   // NCC Specific Copy
+  // ... existing code ...
+  const navigate = useNavigate();
   const titleLine1 = "MULTI-TRADE MASTERY.";
   const titleLine2 = "BUILDING THE UK.";
 
-  const description = "NCC is a trusted building and maintenance company serving domestic and commercial clients nationwide. From extensions and renovations to 24/7 emergency repairs, we deliver professional results every time.";
+  const description = "The UK’s trusted multi-trade sourcing specialists.";
+  const tagline = "Any trade. Any time. Anywhere.";
 
   useGSAP(() => {
     if (!headerRef.current) return;
@@ -82,26 +86,32 @@ const Hero: React.FC<{ onCtaClick: () => void }> = ({ onCtaClick }) => {
             <span className="hero-word inline-block">{titleLine1}</span>
           </div>
           <div className="overflow-hidden">
-            <span className="hero-word inline-block text-transparent bg-clip-text bg-gradient-to-r from-white to-white/40">{titleLine2}</span>
+            <span className="hero-word inline-block leading-[0.9] text-transparent bg-clip-text bg-gradient-to-r from-white to-white/40">{titleLine2}</span>
           </div>
         </h1>
 
-        <p ref={paraRef} className="max-w-2xl text-base md:text-xl font-light leading-relaxed tracking-tight text-white/70">
-          {description}
-        </p>
+        <div ref={paraRef} className="flex flex-col items-center gap-2">
+          <p className="max-w-2xl text-base md:text-xl font-light leading-relaxed tracking-tight text-white/70">
+            {description}
+          </p>
+          <p className="text-lg md:text-2xl font-medium tracking-wide text-white/90 drop-shadow-sm">
+            {tagline}
+          </p>
+        </div>
 
         <div ref={ctaRef} className="flex flex-col sm:flex-row items-center gap-4 pt-4">
           <button
             onClick={onCtaClick}
             className="group relative px-10 py-4 bg-[#0000EE] text-white font-bold text-xs uppercase tracking-widest rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(0,0,238,0.5)] cursor-pointer"
           >
-            <span className="relative z-10">Get a Quote</span>
+            <span className="relative z-10">Book a FREE Estimate</span>
             <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300 opacity-20"></div>
           </button>
           <button
+            onClick={() => navigate('/Join-NCC-Network')}
             className="px-10 py-4 border border-white/20 hover:border-white/40 text-white/90 text-xs font-bold uppercase tracking-widest rounded-full backdrop-blur-sm transition-all duration-300 hover:bg-white/5 cursor-pointer"
           >
-            Our Services
+            Join the NCC Network
           </button>
         </div>
 
